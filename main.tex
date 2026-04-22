@@ -1,0 +1,356 @@
+\documentclass[12pt, a4paper, onecolumn, oneside, final]{report}
+\usepackage[utf8]{inputenc}
+%\usepackage{fontspec}
+%\setmainfont{Times New Roman}
+%%%%
+\usepackage{tocbibind} %%% untuk memasukkan bibliography pada daftar isi
+%
+%%%%%%  adding image %%%
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\newcommand{\pic}{Gambar}
+%%%%
+\usepackage{setspace} % pengaturan line spacing 
+\setstretch{1.0} % Default 2 spasi untuk naskah utama
+%%%%%% 
+\usepackage[paper=a4paper,headheight=0pt,left=4cm,top=4cm,right=3cm,bottom=3cm,footskip=2cm]{geometry}
+\usepackage[font=small,format=plain,labelfont=bf,up,textfont=up]{caption} 
+\captionsetup{labelsep=colon,font={small,singlespacing}}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+%%%%%
+\usepackage{pslatex} % untuk menggunakan font times new roman
+\usepackage{ragged2e} % untuk justifikasi teks yang lebih baik
+\usepackage{microtype} % untuk perbaikan spacing dan justifikasi
+\usepackage[none]{hyphenat} % untuk mengurangi hyphenation yang berlebihan
+%%%%%%
+\usepackage{fancyhdr}
+%%%%%%% Pengaturan header dan footer dalam dokumen.
+\setlength{\headheight}{14.49998pt}
+\addtolength{\topmargin}{-2pt}
+
+% Define custom page styles for chapter starts and regular pages
+\fancypagestyle{chapterstart}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage} % Page number centered at the bottom
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{regularpage}{
+  \fancyhf{}
+  \fancyhead[R]{\thepage} % Page number at the top right
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Make sure chapters use appropriate styles
+\makeatletter
+\let\ps@plain\ps@chapterstart % Apply chapterstart style to chapters
+\makeatother
+
+% Default page style for non-chapter pages
+\pagestyle{regularpage}
+%%%%%%%% pengaturan tabel dan gambar
+\usepackage{float}
+  \floatplacement{figure}{H}
+  \floatplacement{table}{H}
+\usepackage{longtable} % untuk tabel yang panjang dan bisa memotong halaman
+% Rapatkan jarak float agar tidak ada gap berlebih antara gambar/tabel dan paragraf
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+%%%%%%%%  
+\usepackage{pdfpages} %% untuk memasukkan pdf pada dokumen 
+%%%%%%% Konfigurasi Daftar Pustaka APA Style
+\usepackage[authoryear,round,sort]{natbib} %% Tambahkan opsi sort
+\setcitestyle{authoryear,open={(},close={)},citesep={;},aysep={,},yysep={,}}
+%%%%%
+\usepackage[bahasai]{babel} % Paket bahasa indonesia dan inggris
+%%%%%%
+%%%%%% konfigurasi setiap subbab
+\usepackage{titlesec}
+\titleformat{\section}
+  {\singlespacing\normalfont\fontsize{12}{12}\bfseries}
+  {\thesection}
+  {1em}
+  {} 
+\titleformat{\subsection}
+  {\singlespacing\normalfont\fontsize{12}{12}\bfseries}
+  {\thesubsection}
+  {1em}
+  {} 
+\titleformat{\subsubsection}
+  {\singlespacing\normalfont\fontsize{12}{12}\bfseries}
+  {\thesubsubsection}
+  {1em}
+  {} 
+% Reduce space before and after section headings
+\titlespacing*{\section}{0pt}{10pt}{0pt}
+\titlespacing*{\subsection}{0pt}{8pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0pt}
+
+% Custom command to adjust spacing for section titles
+\newcommand{\secspace}{\vspace{-0.3cm}}
+\newcommand{\subsecspace}{\vspace{-0.3cm}}
+\newcommand{\subsubsecspace}{\vspace{-0.3cm}}
+%%%%%%% Konfigurasi untuk tajuk bab %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\def\@makechapterhead#1{%
+  %%%%\vspace*{50\p@}% %%% removed! % <-- Space from top of page to Chapter #
+  {\parindent \z@ \centering \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \large\bfseries \MakeUppercase{BAB \thechapter} % < uppercase with BAB prefix
+        \par\nobreak
+        \vskip 2\p@ %<-- Further reduced space between Chapter # and title
+    \fi
+    \interlinepenalty\@M
+    \large \bfseries \MakeUppercase{#1}\par\nobreak % < uppercase chapter title
+    \vskip 10\p@ %< Further reduced space after chapter title
+  }
+  \thispagestyle{chapterstart} % Ensure chapter pages use the bottom-centered page number style
+}
+%
+\def\@makeschapterhead#1{% % format tulisan "daftar isi" 
+  %%%%%\vspace*{50\p@}% %%% removed! % <-- Space from top of page to Chapter #
+  {\parindent \z@ \centering
+    \normalfont
+    \interlinepenalty\@M
+    \large\bfseries \MakeUppercase{#1}\par\nobreak
+    \vskip 10\p@ %< Further reduced space after unnumbered chapter title
+ }
+ \thispagestyle{chapterstart} % Also apply to unnumbered chapters
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{enumitem} % kontrol opsi list seperti leftmargin/topsep/itemsep
+
+% Pengaturan global untuk enumerate - mengurangi jarak kosong
+\setlist[enumerate]{nosep, topsep=0pt, partopsep=0pt, parsep=0pt}
+\setlist[itemize]{nosep, topsep=0pt, partopsep=0pt, parsep=0pt}
+\setlength{\parindent}{1.25cm} % Ketukan ke-6 untuk paragraf kedua dan seterusnya
+% Pengaturan tambahan untuk justifikasi paragraf
+\setlength{\parskip}{0pt} % Tanpa jarak ekstra antar paragraf
+\makeatletter
+% Pastikan paragraf pertama setelah heading tidak menjorok
+\let\@afterindenttrue\@afterindentfalse
+\@afterindentfalse
+\makeatother
+\setlength{\emergencystretch}{3em} % Membantu justifikasi dengan menambah fleksibilitas
+\tolerance=1000 % Meningkatkan toleransi untuk bad line breaks
+\pretolerance=100 % Meningkatkan toleransi untuk bad line breaks tanpa hyphenation
+
+% Environment untuk kutipan langsung dengan 1 spasi
+\newenvironment{kutipanlangsung}
+  {\begin{singlespace}\begin{quote}}
+  {\end{quote}\end{singlespace}}
+
+% Pastikan teks mengisi halaman secara penuh
+\flushbottom
+
+% Make sure headings stay with their content
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+%%%%%%%%%%%%%%%%%%%%%%%%Paket untuk menggambar senyawa kimia%%%%
+\usepackage{chemfig}
+\usepackage[version=4]{mhchem}
+\usepackage{chemnum}
+\makeatletter
+\def\Hv@scale{0.65}
+\makeatother
+\DeclareMathAlphabet{\foo}{OT1}{phv}{m}{n}
+\renewcommand*\printatom[1]{\ensuremath{\foo{#1}}}
+\makeatother
+\setchemfig{double bond sep = 0.20700 em,  % 'Bond Spacing' 
+            fixed length = false,    % 'Fixed Length'
+            bond offset = 0.18265 em, % 'Margin Width'
+            bond style={line width=0.50pt},
+            atom sep = 1.2 em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%Table of Contents typography%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[titles]{tocloft}
+\newlength{\mylength}
+\renewcommand\cftchappresnum{\chaptername~}
+\settowidth\mylength{\cftchappresnum\cftchapaftersnum\quad}
+\addtolength\cftchapnumwidth{2.3em}
+% Rapikan alignment nomor pada daftar tabel dan daftar gambar
+\setlength{\cfttabnumwidth}{3.2em}
+\setlength{\cftfignumwidth}{3.2em}
+\cftsetindents{table}{0em}{3.2em}
+\cftsetindents{figure}{0em}{3.2em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%Paket untuk pengaturan tabel%%%%%%%%%%
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{colortbl}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%Paket untuk penulisan Satuan Internasional%%%
+\usepackage{siunitx}
+\DeclareSIUnit{\Molar}{M}
+\DeclareSIUnit{\calorie}{cal}
+\DeclareSIUnit{\Calorie}{\kilo\calorie}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tambahkan TikZ dan library yang diperlukan
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shadows}
+
+% Enhanced hyperref configuration for better navigation - loaded last for compatibility
+\usepackage[hidelinks,
+    bookmarks=true,
+    bookmarksopen=true,
+    bookmarksnumbered=true,
+    hypertexnames=false,
+    linktocpage=true,  % Make page numbers also clickable in TOC
+    plainpages=false,  % To avoid duplicate destinations
+    pdfstartview={FitH},
+    hyperfootnotes=true,
+    linktoc=all  % Make both titles and page numbers clickable
+]{hyperref}
+\hypersetup{
+  pdftitle={Template Disertasi FMIPA UNP},
+  pdfauthor={Nama Mahasiswa},
+    pdfsubject={Disertasi},
+  pdfkeywords={Template Disertasi, FMIPA UNP, LaTeX},
+    pdfborder={0 0 0},
+    unicode=true,
+    breaklinks=true,
+    colorlinks=false
+}
+%%%%%%%%%%--KONTEN PENELITIAN--%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\justifying % Memastikan seluruh teks rata kiri dan kanan
+
+\singlespacing
+\input{front/judul}
+
+\pagenumbering{roman} %Gunakan penomoran romawi
+
+\setcounter{page}{1}
+\singlespacing
+\setlength{\cftbeforechapskip}{0pt} % Remove space between chapter entries
+\renewcommand{\cftdot}{.} % Define dot style
+\renewcommand{\cftdotsep}{2} % Define dot separation
+
+% Halaman formal berikut dapat diaktifkan sesuai kebutuhan dokumen
+% (proposal atau disertasi final)
+
+%\cleardoublepage\phantomsection
+%\chapter*{HALAMAN JUDUL}
+%\addcontentsline{toc}{chapter}{HALAMAN JUDUL}
+%\input{chapters/HalamanJudul}
+
+%\cleardoublepage\phantomsection
+%\chapter*{PERSETUJUAN AKHIR DISERTASI}
+%\addcontentsline{toc}{chapter}{PERSETUJUAN AKHIR DISERTASI}
+%\input{chapters/PersetujuanAkhir}
+
+%\cleardoublepage\phantomsection
+%\chapter*{PERSETUJUAN KOMISI UJIAN DISERTASI}
+%\addcontentsline{toc}{chapter}{PERSETUJUAN KOMISI UJIAN DISERTASI}
+%\input{chapters/PersetujuanKomisi}
+
+%\cleardoublepage\phantomsection
+%\chapter*{PERNYATAAN KEASLIAN KARYA TULIS DISERTASI}
+%\addcontentsline{toc}{chapter}{PERNYATAAN KEASLIAN KARYA TULIS DISERTASI}
+%\input{chapters/PernyataanKeaslian}
+
+\cleardoublepage\phantomsection
+\chapter*{KATA PENGANTAR}
+\addcontentsline{toc}{chapter}{KATA PENGANTAR}
+\input{chapters/KataPengantar}
+
+\singlespacing
+
+\cleardoublepage
+\tableofcontents
+
+\cleardoublepage
+\listoftables
+
+\cleardoublepage
+\listoffigures
+
+% DAFTAR LAMPIRAN - diaktifkan jika ada lampiran
+%\cleardoublepage\phantomsection
+%\chapter*{DAFTAR LAMPIRAN}
+%\addcontentsline{toc}{chapter}{DAFTAR LAMPIRAN}
+%\vspace{2\baselineskip}
+% Perlu dibuat manual atau menggunakan package jika ada lampiran
+
+\cleardoublepage\phantomsection
+\chapter*{ABSTRAK}
+\addcontentsline{toc}{chapter}{ABSTRAK}
+\input{chapters/abstrak}
+
+\cleardoublepage\phantomsection
+\chapter*{\textit{ABSTRACT}}
+\addcontentsline{toc}{chapter}{\textit{ABSTRACT}}
+\input{chapters/abstract}
+
+\pagenumbering{arabic} %Gunakan penomoran arab
+\setstretch{1.5} % Menggunakan 1.5 spasi untuk mengurangi jarak berlebihan
+
+% Reset chapter counter dan atur penomoran yang konsisten
+\setcounter{chapter}{0}
+
+% Pengaturan penomoran bab dan subbab
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% Custom commands untuk penomoran tabel dan gambar berdasarkan bab
+\newcommand{\setchapternumber}[1]{%
+  \setcounter{chapter}{#1}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+}
+
+% Atur penomoran tabel dan gambar menggunakan nomor bab eksplisit
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+
+% BAB I - PENDAHULUAN
+\cleardoublepage
+\setchapternumber{1}
+\input{chapters/Bab-1-Pendahuluan} 
+
+% BAB II - KAJIAN PUSTAKA  
+\cleardoublepage
+\setchapternumber{2}
+\input{chapters/Bab-2-Pustaka}
+
+% BAB III - METODOLOGI
+\cleardoublepage
+\setchapternumber{3}
+\input{chapters/Bab-3-Metodologi}
+
+% Bab 4 dan 5 bisa diaktifkan saat dokumen final memerlukan hasil penelitian lengkap
+%% BAB IV - HASIL DAN PEMBAHASAN
+%\setchapternumber{4}
+%\input{chapters/Bab-4-Hasil-dan-Pembahasan}
+%% BAB V - SIMPULAN DAN SARAN
+%\setchapternumber{5}
+%\input{chapters/Bab-5-Simpulan-dan-Saran}
+
+%%%%%%%%%--DAFTAR PUSTAKA-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cleardoublepage
+\singlespacing
+\phantomsection
+% Hapus baris berikut karena sudah ditangani oleh paket tocbibind
+% \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\bibliographystyle{apalike} %% disesuaikan ke gaya APA-like (natbib)
+\renewcommand{\bibname}{Daftar Pustaka}
+\bibliography{side2} % Pastikan file contoh_pustaka.bib ada dan valid
+
+% GLOSARIUM - diaktifkan jika diperlukan
+% \cleardoublepage
+% \phantomsection
+% \chapter*{GLOSARIUM}
+% \addcontentsline{toc}{chapter}{GLOSARIUM}
+% \singlespacing
+% Tambahkan definisi istilah di sini
+
+\end{document}
