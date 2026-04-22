@@ -16,6 +16,58 @@ Contoh struktur penyajian hasil:
 
 Jika menggunakan tabel dan gambar, pastikan setiap tabel/gambar memiliki nomor, judul, sumber (jika perlu), serta narasi interpretasi yang menjelaskan makna data.
 
+\begin{table}[H]
+\centering
+\caption{Contoh ringkasan hasil pretest dan posttest}
+\label{tab:contoh-prepost}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Kelompok} & \textbf{N} & \textbf{Rata-rata Pretest} & \textbf{Rata-rata Posttest} \\ \hline
+Eksperimen & 32 & 58{,}40 & 81{,}75 \\ \hline
+Kontrol & 31 & 57{,}95 & 72{,}10 \\ \hline
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:contoh-prepost} menunjukkan contoh format penyajian hasil kuantitatif yang umum digunakan pada Bab IV.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.13cm,y=0.08cm]
+	% Sumbu
+	\draw[->] (0,0) -- (70,0) node[right] {Skor};
+	\draw[->] (0,0) -- (0,95) node[above] {Kategori Data};
+
+	% Garis bantu dan label sumbu x
+	\foreach \x in {20,40,60} {
+		\draw[dashed,gray] (\x,0) -- (\x,90);
+		\node[below] at (\x,0) {\x};
+	}
+	\node[below] at (0,0) {0};
+
+	% Batang horizontal
+	\filldraw[fill=blue!25,draw=black] (0,70) rectangle (58.4,82);
+	\filldraw[fill=blue!45,draw=black] (0,54) rectangle (81.75,66);
+	\filldraw[fill=orange!25,draw=black] (0,30) rectangle (57.95,42);
+	\filldraw[fill=orange!45,draw=black] (0,14) rectangle (72.10,26);
+
+	% Label kategori
+	\node[left,align=right] at (0,76) {Eksperimen\;Pretest};
+	\node[left,align=right] at (0,60) {Eksperimen\;Posttest};
+	\node[left,align=right] at (0,36) {Kontrol\;Pretest};
+	\node[left,align=right] at (0,20) {Kontrol\;Posttest};
+
+	% Label nilai
+	\node[right] at (58.4,76) {58,40};
+	\node[right] at (81.75,60) {81,75};
+	\node[right] at (57.95,36) {57,95};
+	\node[right] at (72.10,20) {72,10};
+\end{tikzpicture}
+\caption{Contoh chart perbandingan skor pretest dan posttest}
+\label{fig:contoh-chart-prepost}
+\end{figure}
+
+Gambar~\ref{fig:contoh-chart-prepost} dapat dijadikan template visualisasi data hasil penelitian pada bab ini.
+
 \section*{4.2 Uji Prasyarat dan Uji Hipotesis (jika berlaku)}
 \addcontentsline{toc}{section}{4.2 Uji Prasyarat dan Uji Hipotesis (jika berlaku)}
 
