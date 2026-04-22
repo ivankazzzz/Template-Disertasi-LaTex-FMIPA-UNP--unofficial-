@@ -1,30 +1,35 @@
 # Template Disertasi LaTeX FMIPA UNP (Unofficial)
 
-Template ini disiapkan untuk penulisan proposal disertasi/disertasi Program Doktor FMIPA UNP menggunakan LaTeX.
+Selamat datang di repositori **Template Disertasi LaTeX FMIPA UNP**. Repositori ini dirancang untuk membantu rekan-rekan mahasiswa Program Doktor di FMIPA Universitas Negeri Padang dalam menyusun naskah disertasi dengan format yang lebih rapi, konsisten, dan profesional menggunakan sistem typesetting LaTeX.
 
-## Tujuan Repositori
+## Mengapa Menggunakan Template Ini?
 
-- Menyediakan struktur folder dan file dasar disertasi yang siap pakai.
-- Menyediakan contoh halaman awal, bab, abstrak, dan daftar pustaka.
-- Memudahkan pengguna mengganti isi tanpa perlu menyusun format dari nol.
+Penulisan disertasi seringkali terkendala oleh masalah teknis pemformatan yang memakan waktu. Dengan template ini, Anda dapat:
+- **Fokus pada Konten**: Struktur bab dan layout sudah diatur sesuai standar umum FMIPA UNP.
+- **Manajemen Sitasi Otomatis**: Menggunakan BibTeX untuk memastikan referensi Anda tertata dengan bibliografi yang akurat.
+- **Kualitas Cetak Tinggi**: Menghasilkan dokumen PDF yang tajam dan presisi, khas kualitas LaTeX.
 
-## Struktur Utama
+## Struktur Repositori
 
-- `main.tex`: file utama dokumen.
-- `front/judul.tex`: halaman judul.
-- `chapters/`: seluruh konten bab dan halaman formal.
-- `side2.bib`: contoh file referensi BibTeX.
-- `mydcu-rev.bst`: style bibliografi.
+Untuk memudahkan navigasi, proyek ini disusun sebagai berikut:
 
-## Cara Pakai Singkat
+- `main.tex`: Berkas utama yang mengatur konfigurasi dokumen dan memanggil seluruh bab.
+- `front/`: Berisi halaman sampul dan dokumen awal (`judul.tex`).
+- `chapters/`: Folder utama untuk isi disertasi (Bab I hingga Bab V) beserta lampiran-lampirannya.
+- `side2.bib`: Database referensi Anda (BibTeX).
+- `mydcu-rev.bst`: Berkas gaya bibliografi (APA-style) yang telah disesuaikan.
 
-1. Ubah data identitas dan judul pada `front/judul.tex`.
-2. Isi bab pada file `chapters/Bab-*.tex`.
-3. Tambahkan referensi pada `side2.bib`.
-4. Kompilasi dari `main.tex` di Overleaf atau editor LaTeX lokal.
+## Panduan Penggunaan Singkat
 
-## Catatan
+1. **Persiapan**: Unggah folder ini ke [Overleaf](https://www.overleaf.com) atau gunakan distribusi LaTeX lokal (seperti MikTeX/TeX Live) di komputer Anda.
+2. **Identitas**: Perbarui data diri Anda pada berkas `front/judul.tex` dan `chapters/HalamanJudul.tex`.
+3. **Penulisan**: Mulailah menulis di setiap berkas di dalam folder `chapters/`. Gunakan perintah `\cite{key}` untuk menyitasi sumber dari `side2.bib`.
+4. **Kompilasi**: Jalankan proses *build* atau *compile* pada berkas `main.tex`.
 
-- Repo ini sudah dibersihkan dari konten disertasi personal dan berisi placeholder informatif.
-- Sesuaikan format akhir dengan pedoman resmi terbaru dari program studi/fakultas.
+Semoga template ini bermanfaat dan mempermudah perjalanan akademik Anda menuju gelar Doktor. Selamat menulis!
+
+---
+Dibuat oleh: **Irfan Ananda Ismail**
+
+
 
