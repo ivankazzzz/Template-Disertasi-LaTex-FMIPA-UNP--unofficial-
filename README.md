@@ -1,6 +1,6 @@
 # Template Disertasi LaTeX FMIPA UNP (Unofficial)
 
-Selamat datang di repositori **Template Disertasi LaTeX FMIPA UNP**. Repositori ini dirancang untuk membantu rekan-rekan mahasiswa Program Doktor di FMIPA Universitas Negeri Padang dalam menyusun naskah disertasi dengan format yang lebih rapi, konsisten, dan profesional menggunakan sistem typesetting LaTeX. Format dalam template ini disusun sedapat mungkin mengacu pada **Pedoman Penulisan Disertasi Universitas Negeri Padang Tahun 2022**.
+Selamat datang di repositori **Template Disertasi LaTeX FMIPA UNP**. Repositori ini Irfan rancang untuk membantu rekan-rekan mahasiswa Program Doktor di FMIPA Universitas Negeri Padang dalam menyusun naskah disertasi dengan format yang lebih rapi, konsisten, dan profesional menggunakan sistem typesetting LaTeX. Format dalam template ini disusun sedapat mungkin mengacu pada **Pedoman Penulisan Disertasi Universitas Negeri Padang Tahun 2022**.
 
 ## Mengapa Menggunakan Template Ini?
 
