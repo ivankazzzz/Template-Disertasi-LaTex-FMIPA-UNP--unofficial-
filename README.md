@@ -4,10 +4,14 @@ Selamat datang di repositori **Template Disertasi LaTeX FMIPA UNP**. Repositori 
 
 ## Mengapa Menggunakan Template Ini?
 
-Penulisan disertasi seringkali terkendala oleh masalah teknis pemformatan yang memakan waktu. Dengan template ini, Anda dapat:
+Penulisan disertasi seringkali terkendala oleh masalah teknis pemformatan yang memakan waktu. Dengan template ini, Bapak/Ibu dapat:
 - **Fokus pada Konten**: Struktur bab dan layout sudah diatur sesuai standar umum FMIPA UNP.
-- **Manajemen Sitasi Otomatis**: Menggunakan BibTeX untuk memastikan referensi Anda tertata dengan bibliografi yang akurat.
+- **Manajemen Sitasi Otomatis**: Menggunakan BibTeX untuk memastikan referensi Bapak/Ibu tertata dengan bibliografi yang akurat.
 - **Kualitas Cetak Tinggi**: Menghasilkan dokumen PDF yang tajam dan presisi, khas kualitas LaTeX.
+
+> [!IMPORTANT]
+> **Peringatan (Warning):**
+> Template ini akan sangat membantu dan mempermudah pekerjaan jika Bapak/Ibu sudah memahami dasar-dasar pengkodean (*basic coding*) atau setidaknya familiar dengan sintaksis LaTeX.
 
 ## Struktur Repositori
 
@@ -16,19 +20,19 @@ Untuk memudahkan navigasi, proyek ini disusun sebagai berikut:
 - `main.tex`: Berkas utama yang mengatur konfigurasi dokumen dan memanggil seluruh bab.
 - `front/`: Berisi halaman sampul dan dokumen awal (`judul.tex`).
 - `chapters/`: Folder utama untuk isi disertasi (Bab I hingga Bab V) beserta lampiran-lampirannya.
-- `side2.bib`: Database referensi Anda (BibTeX).
+- `side2.bib`: Database referensi Bapak/Ibu (BibTeX).
 - `mydcu-rev.bst`: Berkas gaya bibliografi (APA-style) yang telah disesuaikan.
 
 ## Panduan Penggunaan Singkat
 
-1. **Persiapan**: Gunakan distribusi LaTeX (seperti MikTeX/TeX Live) beserta editor pilihan Anda (seperti TeXstudio atau VS Code) di komputer Anda.
-2. **Identitas**: Perbarui data diri Anda pada berkas `front/judul.tex` dan `chapters/HalamanJudul.tex`.
+1. **Persiapan**: Gunakan distribusi LaTeX (seperti MikTeX/TeX Live) beserta editor pilihan Bapak/Ibu (seperti TeXstudio atau VS Code) di komputer Bapak/Ibu.
+2. **Identitas**: Perbarui data diri Bapak/Ibu pada berkas `front/judul.tex` dan `chapters/HalamanJudul.tex`.
 3. **Penulisan**: Mulailah menulis di setiap berkas di dalam folder `chapters/`. Gunakan perintah `\cite{key}` untuk menyitasi sumber dari `side2.bib`.
 4. **Kompilasi**: Jalankan proses *build* atau *compile* pada berkas `main.tex`.
 
 ## Kontribusi dan Penyempurnaan
 
-Kode ini bersifat terbuka dan dapat dimodifikasi sepenuhnya. Bantuan serta masukan dari Bapak/Ibu untuk menyempurnakan template ini sangat kami harapkan agar dapat menjadi standar yang semakin baik dan memudahkan civitas akademika FMIPA UNP. Jika Bapak/Ibu menemukan bagian yang perlu diperbaiki atau memiliki saran pengembangan, kontribusi dalam bentuk *feedback* maupun perubahan kode sangat diterima.
+Kode ini bersifat terbuka dan dapat dimodifikasi sepenuhnya. Bantuan serta masukan dari Bapak/Ibu untuk menyempurnakan template ini sangat Irfan harapkan agar dapat menjadi standar yang semakin baik dan memudahkan civitas akademika FMIPA UNP. Jika Bapak/Ibu menemukan bagian yang perlu diperbaiki atau memiliki saran pengembangan, kontribusi dalam bentuk *feedback* maupun perubahan kode sangat diterima.
 
 Semoga template ini bermanfaat dan mempermudah perjalanan akademik Bapak/Ibu menuju gelar Doktor. Selamat menulis!
 
